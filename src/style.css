@@ -1,0 +1,129 @@
+* { box-sizing: border-box }
+:root {
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  color: #152529;
+  --green: #00796b;
+  --gutter: clamp(16px, 4vw, 68px);
+}
+body, p { margin: 0 }
+body { overflow: hidden }
+main {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  border: 1.5px solid #cdd9d7;
+  border-radius: 16px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  min-height: 48px;
+  min-width: 48px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled { cursor: default; color: #94a09f; background: #f5f7f7; border-color: #e3e8e7 }
+button:enabled:hover { background: #eff7f5 }
+button:enabled:active { transform: scale(.98) }
+:focus-visible { outline: 3px solid #2365a5; outline-offset: 2px }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 auto 12px;
+  max-width: 680px;
+  padding: 4px 6px 4px 16px;
+  border-radius: 12px;
+  color: #a13029;
+  background: #fff1ef;
+}
+.notice button { border: 0; background: transparent }
+dialog [role=alert] { color: #a13029 }
+section { min-height: 0; flex: 1; display: flex; flex-direction: column }
+.paper { position: relative; flex: 1; min-height: 0; color: black; line-height: 1.55; font-weight: 700 }
+.history, textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  white-space: pre-wrap;
+  line-break: strict;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  padding: 24px var(--gutter);
+  font: inherit;
+  color: inherit;
+  border: 0;
+  resize: none;
+}
+textarea { outline-offset: -3px !important }
+.turn-gap { display: block; height: .35em; white-space: normal }
+.partial { text-decoration: underline var(--green) .045em; text-underline-offset: .16em }
+.welcome {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: clamp(128px, 16vw, 186px);
+  max-height: 48%;
+  pointer-events: none;
+}
+footer { padding: 8px var(--gutter) clamp(16px, 4vh, 40px) }
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+}
+.actions button {
+  width: clamp(60px, 8vh, 76px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 0;
+  background: #eef4f3;
+  color: #334d4b;
+}
+.actions button:disabled { color: #9baaa8; background: #f5f7f7 }
+.actions button:enabled:hover { background: #dcece8 }
+.actions svg { width: 44%; height: 44% }
+.actions button:is(.start, .stop, .pending) {
+  width: clamp(80px, 10vh, 100px);
+  color: white;
+  box-shadow: 0 5px 16px #17443721;
+}
+dialog button.start { background: var(--green); color: white }
+.actions button.start { background: var(--green) }
+button.start:enabled:hover { background: #00665b }
+.actions button.stop { background: #bc342e }
+button.stop:enabled:hover { background: #a0231e }
+.actions button.pending, .actions button.pending:enabled:hover { background: #57666a }
+@media (prefers-reduced-motion: no-preference) {
+  .spinner { animation: spin 1.2s linear infinite }
+  @keyframes spin { to { transform: rotate(360deg) } }
+}
+dialog { width: min(92vw, 390px); padding: 24px; border: 0; border-radius: 20px }
+dialog::backdrop { background: #0d262966 }
+dialog button[type=button] { float: right; border: none }
+dialog input, dialog .start { width: 100%; min-height: 52px; margin-top: 14px; font-size: 20px }
+@media(max-width: 800px), (max-height: 500px) {
+  .history, textarea { padding-block: 10px }
+}
+@media(max-height: 500px) {
+  footer { padding-block: 6px }
+  .actions button { width: 48px }
+  .actions button:is(.start, .stop, .pending) { width: 58px }
+}
